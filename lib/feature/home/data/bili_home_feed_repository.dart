@@ -40,7 +40,7 @@ class BiliHomeFeedRepository {
   }
 
   MusicRankingItem? _mapFeedItem(Map<String, dynamic> json) {
-    if (json['goto'] as String? != 'av') {
+    if ((json['goto'] as String?) != 'av') {
       return null;
     }
     final String bvid = json['bvid'] as String? ?? '';
