@@ -1,7 +1,9 @@
 import 'package:bilimusic/common/components/bottom_page_spacer.dart';
 import 'package:bilimusic/common/components/search_bar.dart';
 import 'package:bilimusic/common/util/platform_util.dart';
+import 'package:bilimusic/feature/home/logic/home_feed_controller.dart';
 import 'package:bilimusic/feature/home/logic/music_ranking_controller.dart';
+import 'package:bilimusic/feature/home/ui/components/home_feed_section.dart';
 import 'package:bilimusic/feature/home/ui/components/music_ranking_section.dart';
 import 'package:bilimusic/feature/recent/ui/components/recent_playback_section.dart';
 import 'package:flutter/material.dart';
@@ -23,14 +25,18 @@ class HomePage extends ConsumerWidget {
               ),
             ),
       body: RefreshIndicator(
-        onRefresh: () =>
-            ref.read(musicRankingControllerProvider.notifier).refresh(),
+        onRefresh: () => Future.wait(<Future<void>>[
+          ref.read(homeFeedControllerProvider.notifier).refresh(),
+          ref.read(musicRankingControllerProvider.notifier).refresh(),
+        ]),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: PlatformUtil.isDesktop
               ? const EdgeInsets.symmetric(horizontal: 0)
               : const EdgeInsets.fromLTRB(16, 20, 16, 0),
           children: <Widget>[
+            const HomeFeedSection(),
+            const SizedBox(height: 30),
             const RecentPlaybackSection(),
             const SizedBox(height: 30),
             const MusicRankingSection(),
